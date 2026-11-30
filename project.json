@@ -100,7 +100,7 @@
 				"y": 225,
 				"x": 444,
 				"width": 126.6875,
-				"height": null
+				"height": 38
 			},
 			{
 				"collapsed": true,
@@ -410,7 +410,9 @@
 				"enabled": false
 			},
 			"threads": 4,
-			"serverDbConnections": {}
+			"serverDbConnections": {
+				"keme8950sibayat1566720940": "arent-host"
+			}
 		}
 	],
 	"lastFtpLocation": "ftploc1",

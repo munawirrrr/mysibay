@@ -6,7 +6,8 @@
 	"shortTableName": "tersalur",
 	"dbType": 0,
 	"keyFields": [
-		"rekening"
+		"rekening",
+		"tahun"
 	],
 	"detailsBadgeColor": "e8926f",
 	"fields": [
