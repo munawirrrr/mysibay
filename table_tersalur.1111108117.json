@@ -1,5 +1,5 @@
 {
-	"sql": "SELECT\r\n\trekening,\r\n\ttahap_1,\r\n\ttahap_2,\r\n\ttahun\r\nFROM\r\n\ttersalur",
+	"sql": "SELECT\n\trekening,\n\ttahap_1,\n\ttahap_2,\n\ttahun\nFROM\n\ttersalur\n",
 	"connId": "keme8950sibayat1566720940",
 	"originalTable": "tersalur",
 	"name": "tersalur",
