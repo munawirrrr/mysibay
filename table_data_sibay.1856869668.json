@@ -1,5 +1,5 @@
 {
-	"sql": "SELECT\n\tdata_sibay.nisn,\n\tdata_sibay.npsn,\n\tdata_sibay.`nama siswa`,\n\tdata_sibay.`nomor rekening`,\n\tdata_sibay.`nama di rekening`,\n\tdata_sibay.file_scan,\n\tdata_sibay.status,\n\tprofil.`nama Madrasah`,\n\tprofil.NSM,\n\tprofil.`Nomor Telpon`,\n\tdata_sibay.kelas,\n\tdata_sibay.jenis_kelamin,\n\tdata_sibay.status_siswa,\n\tdata_sibay.pip,\n\tdata_sibay.catatan,\n\tdata_sibay.tahun,\n\tdata_sibay.kunci_operator,\n\tdata_sibay.kunci_kemenag_pidie,\n\tCASE\nWHEN data_sibay.kunci_operator <> \"\" THEN \"1\"\nelse \"0\"           \nEND AS status_kunci_oprt,\n\tcase\nWHEN data_sibay.kunci_kemenag_pidie <> \"\" THEN \"1\"\nelse \"0\"           \nEND AS status_kunci_kantor,\n\tdata_sibay.hp_kepala,\n\tdata_sibay.hp_wali,\n\tdata_sibay.id,\n\t\n\tdata_sibay.tahap AS tahap_usulan,\n\tdata_sibay.gambar,\n\ttersalur.tahap_1 as jumlah_direkening_tahap_1,\n\ttersalur.tahap_2 as jumlah_direkening_tahap_2\n\t\nFROM\n\tdata_sibay\n\tINNER JOIN profil ON profil.NPSN = data_sibay.npsn\n\tINNER JOIN sptjm ON sptjm.npsn = data_sibay.npsn AND sptjm.tahun = data_sibay.tahun\n\tLEFT OUTER JOIN tersalur ON tersalur.rekening = data_sibay.`nomor rekening` AND tersalur.tahun = data_sibay.tahun\nLIMIT 0, 50\n",
+	"sql": "SELECT\n\tdata_sibay.nisn,\n\tdata_sibay.npsn,\n\tdata_sibay.`nama siswa`,\n\tdata_sibay.`nomor rekening`,\n\tdata_sibay.`nama di rekening`,\n\tdata_sibay.file_scan,\n\tdata_sibay.status,\n\tprofil.`nama Madrasah`,\n\tprofil.NSM,\n\tprofil.`Nomor Telpon`,\n\tdata_sibay.kelas,\n\tdata_sibay.jenis_kelamin,\n\tdata_sibay.status_siswa,\n\tdata_sibay.pip,\n\tdata_sibay.catatan,\n\tdata_sibay.tahun,\n\tdata_sibay.kunci_operator,\n\tdata_sibay.kunci_kemenag_pidie,\n\tCASE\nWHEN data_sibay.kunci_operator <> \"\" THEN \"1\"\nelse \"0\"           \nEND AS status_kunci_oprt,\n\tcase\nWHEN data_sibay.kunci_kemenag_pidie <> \"\" THEN \"1\"\nelse \"0\"           \nEND AS status_kunci_kantor,\n\tdata_sibay.hp_kepala,\n\tdata_sibay.hp_wali,\n\tdata_sibay.id,\n\t\n\tdata_sibay.tahap AS tahap_usulan,\n\tdata_sibay.gambar,\n\ttersalur.tahap_1 as tersalur_tahap_1,\n\ttersalur.tahap_2 as tersalur_tahap_2\n\t\nFROM\n\tdata_sibay\n\tINNER JOIN profil ON profil.NPSN = data_sibay.npsn\n\tINNER JOIN sptjm ON sptjm.npsn = data_sibay.npsn AND sptjm.tahun = data_sibay.tahun\n\tLEFT OUTER JOIN tersalur ON tersalur.rekening = data_sibay.`nomor rekening` AND tersalur.tahun = data_sibay.tahun\nLIMIT 0, 50\n",
 	"connId": "keme8950sibayat1566720940",
 	"originalTable": "data_sibay",
 	"name": "data_sibay",
@@ -1654,36 +1654,42 @@
 			"tableName": "data_sibay"
 		},
 		{
-			"name": "jumlah_direkening_tahap_1",
+			"name": "tersalur_tahap_1",
 			"sqlExpression": "tersalur.tahap_1",
 			"index": 26,
 			"strField": "tahap_1",
 			"type": 200,
 			"viewFormats": [
-				{}
+				{
+					"format": "Number",
+					"numberFractionalDigits": 0
+				}
 			],
 			"editFormats": [
 				{}
 			],
 			"label": {
-				"Indonesian": "Jumlah Direkening Tahap 1"
+				"Indonesian": "Tersalur Tahap 1"
 			},
 			"tableName": "tersalur"
 		},
 		{
-			"name": "jumlah_direkening_tahap_2",
+			"name": "tersalur_tahap_2",
 			"sqlExpression": "tersalur.tahap_2",
 			"index": 27,
 			"strField": "tahap_2",
 			"type": 200,
 			"viewFormats": [
-				{}
+				{
+					"format": "Number",
+					"numberFractionalDigits": 0
+				}
 			],
 			"editFormats": [
 				{}
 			],
 			"label": {
-				"Indonesian": "Jumlah Direkening Tahap 2"
+				"Indonesian": "Tersalur Tahap 2"
 			},
 			"tableName": "tersalur"
 		}
@@ -2878,11 +2884,11 @@
 					"type": "export_field"
 				},
 				"export_field10": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "export_field"
 				},
 				"export_field11": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "export_field"
 				}
 			},
@@ -3676,38 +3682,38 @@
 							"items": [
 								"grid_field_label1"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"cell_field4": {
 							"model": "cell_field",
 							"items": [
 								"grid_field1"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"footcell_field4": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"headcell_field6": {
 							"model": "headcell_field",
 							"items": [
 								"grid_field_label2"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						},
 						"cell_field6": {
 							"model": "cell_field",
 							"items": [
 								"grid_field2"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						},
 						"footcell_field5": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						}
 					},
 					"deferredItems": [],
@@ -4244,27 +4250,29 @@
 					}
 				},
 				"grid_field1": {
-					"field": "jumlah_direkening_tahap_1",
-					"type": "grid_field"
+					"field": "tersalur_tahap_1",
+					"type": "grid_field",
+					"color": "#128935"
 				},
 				"grid_field_label1": {
 					"type": "grid_field_label",
-					"field": "jumlah_direkening_tahap_1"
+					"field": "tersalur_tahap_1"
 				},
 				"grid_field2": {
-					"field": "jumlah_direkening_tahap_2",
-					"type": "grid_field"
+					"field": "tersalur_tahap_2",
+					"type": "grid_field",
+					"color": "#9e1212"
 				},
 				"grid_field_label2": {
 					"type": "grid_field_label",
-					"field": "jumlah_direkening_tahap_2"
+					"field": "tersalur_tahap_2"
 				},
 				"search_panel_field11": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "search_panel_field"
 				},
 				"search_panel_field12": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "search_panel_field"
 				}
 			},
@@ -4486,11 +4494,11 @@
 					"type": "simple_grid_field"
 				},
 				"simple_grid_field20": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "simple_grid_field"
 				},
 				"simple_grid_field21": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "simple_grid_field"
 				}
 			},
@@ -4707,11 +4715,11 @@
 					"type": "simple_grid_field"
 				},
 				"simple_grid_field20": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "simple_grid_field"
 				},
 				"simple_grid_field21": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "simple_grid_field"
 				}
 			},
@@ -5005,11 +5013,11 @@
 					"type": "simple_grid_field"
 				},
 				"simple_grid_field23": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "simple_grid_field"
 				},
 				"simple_grid_field24": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "simple_grid_field"
 				}
 			},
@@ -5317,12 +5325,12 @@
 					"orientation": 0
 				},
 				"integrated_search_field23": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "integrated_search_field",
 					"orientation": 0
 				},
 				"integrated_search_field24": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "integrated_search_field",
 					"orientation": 0
 				}
@@ -5925,28 +5933,28 @@
 							"items": [
 								"edit_field_label"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"c28": {
 							"model": "c2",
 							"items": [
 								"edit_field"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"c29": {
 							"model": "c4",
 							"items": [
 								"edit_field_label1"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						},
 						"c30": {
 							"model": "c2",
 							"items": [
 								"edit_field1"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						}
 					},
 					"deferredItems": [],
@@ -6124,20 +6132,20 @@
 					"field": "gambar"
 				},
 				"edit_field": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "edit_field"
 				},
 				"edit_field_label": {
 					"type": "edit_field_label",
-					"field": "jumlah_direkening_tahap_1"
+					"field": "tersalur_tahap_1"
 				},
 				"edit_field1": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "edit_field"
 				},
 				"edit_field_label1": {
 					"type": "edit_field_label",
-					"field": "jumlah_direkening_tahap_2"
+					"field": "tersalur_tahap_2"
 				}
 			},
 			"dbProps": {},
@@ -6791,38 +6799,38 @@
 							"items": [
 								"grid_field_label1"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"cell_field6": {
 							"model": "cell_field",
 							"items": [
 								"grid_field1"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"footcell_field5": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"headcell_field7": {
 							"model": "headcell_field",
 							"items": [
 								"grid_field_label2"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						},
 						"cell_field7": {
 							"model": "cell_field",
 							"items": [
 								"grid_field2"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						},
 						"footcell_field6": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						}
 					},
 					"deferredItems": [],
@@ -7263,27 +7271,27 @@
 					"type": "search_panel_field"
 				},
 				"grid_field1": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "grid_field"
 				},
 				"grid_field_label1": {
 					"type": "grid_field_label",
-					"field": "jumlah_direkening_tahap_1"
+					"field": "tersalur_tahap_1"
 				},
 				"grid_field2": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "grid_field"
 				},
 				"grid_field_label2": {
 					"type": "grid_field_label",
-					"field": "jumlah_direkening_tahap_2"
+					"field": "tersalur_tahap_2"
 				},
 				"search_panel_field15": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "search_panel_field"
 				},
 				"search_panel_field16": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "search_panel_field"
 				}
 			},
@@ -7562,38 +7570,38 @@
 							"items": [
 								"grid_field_label"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"cell_field2": {
 							"model": "cell_field",
 							"items": [
 								"grid_field1"
 							],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"footcell_field2": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "jumlah_direkening_tahap_1"
+							"field": "tersalur_tahap_1"
 						},
 						"headcell_field9": {
 							"model": "headcell_field",
 							"items": [
 								"grid_field_label1"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						},
 						"cell_field3": {
 							"model": "cell_field",
 							"items": [
 								"grid_field2"
 							],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						},
 						"footcell_field3": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "jumlah_direkening_tahap_2"
+							"field": "tersalur_tahap_2"
 						}
 					},
 					"deferredItems": [],
@@ -7681,20 +7689,20 @@
 					"editedByRte": false
 				},
 				"grid_field1": {
-					"field": "jumlah_direkening_tahap_1",
+					"field": "tersalur_tahap_1",
 					"type": "grid_field"
 				},
 				"grid_field_label": {
 					"type": "grid_field_label",
-					"field": "jumlah_direkening_tahap_1"
+					"field": "tersalur_tahap_1"
 				},
 				"grid_field2": {
-					"field": "jumlah_direkening_tahap_2",
+					"field": "tersalur_tahap_2",
 					"type": "grid_field"
 				},
 				"grid_field_label1": {
 					"type": "grid_field_label",
-					"field": "jumlah_direkening_tahap_2"
+					"field": "tersalur_tahap_2"
 				}
 			},
 			"dbProps": {},
