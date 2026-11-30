@@ -5,6 +5,9 @@
 	"name": "tersalur",
 	"shortTableName": "tersalur",
 	"dbType": 0,
+	"keyFields": [
+		"rekening"
+	],
 	"detailsBadgeColor": "e8926f",
 	"fields": [
 		{
@@ -937,7 +940,9 @@
 					"cells": {
 						"c1": {
 							"model": "c1",
-							"items": []
+							"items": [
+								"delete"
+							]
 						},
 						"c2": {
 							"model": "c2",
@@ -1212,6 +1217,7 @@
 					"type": "list_options",
 					"items": [
 						"export_selected",
+						"delete_selected",
 						"-3",
 						"advsearch_link",
 						"-1",
@@ -1260,6 +1266,12 @@
 				"search_panel_field2": {
 					"field": "tahap_2",
 					"type": "search_panel_field"
+				},
+				"delete": {
+					"type": "delete"
+				},
+				"delete_selected": {
+					"type": "delete_selected"
 				}
 			},
 			"dbProps": {},
