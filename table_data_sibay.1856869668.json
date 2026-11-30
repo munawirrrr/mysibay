@@ -3281,9 +3281,6 @@
 									"cell": "headcell_field13"
 								},
 								{
-									"cell": "headcell_field14"
-								},
-								{
 									"cell": "headcell_field3"
 								},
 								{
@@ -3334,9 +3331,6 @@
 									"cell": "cell_field10"
 								},
 								{
-									"cell": "cell_field11"
-								},
-								{
 									"cell": "cell_field3"
 								},
 								{
@@ -3357,7 +3351,7 @@
 							"cells": [
 								{
 									"cell": "cell_dpreview",
-									"colspan": 16
+									"colspan": 15
 								}
 							],
 							"section": "body"
@@ -3383,7 +3377,7 @@
 								},
 								{
 									"cell": "footcell_field2",
-									"colspan": 3
+									"colspan": 2
 								},
 								{
 									"cell": "footcell_field3"
@@ -3667,22 +3661,6 @@
 							"model": "cell_field",
 							"items": [
 								"grid_field3"
-							],
-							"field": "",
-							"columnName": ""
-						},
-						"headcell_field14": {
-							"model": "headcell_field",
-							"items": [
-								"grid_field_label4"
-							],
-							"field": "",
-							"columnName": ""
-						},
-						"cell_field11": {
-							"model": "cell_field",
-							"items": [
-								"grid_field4"
 							],
 							"field": "",
 							"columnName": ""
@@ -4220,16 +4198,6 @@
 						"type": 3
 					}
 				},
-				"grid_field4": {
-					"field": "file_scan",
-					"type": "grid_field",
-					"inlineAdd": false,
-					"inlineEdit": false
-				},
-				"grid_field_label4": {
-					"type": "grid_field_label",
-					"field": "file_scan"
-				},
 				"print_button1": {
 					"type": "print_button",
 					"icon": {
@@ -4262,7 +4230,9 @@
 				"grid_field1": {
 					"field": "tersalur_tahap_1",
 					"type": "grid_field",
-					"color": "#128935"
+					"color": "#128935",
+					"inlineAdd": false,
+					"inlineEdit": false
 				},
 				"grid_field_label1": {
 					"type": "grid_field_label",
@@ -4271,7 +4241,9 @@
 				"grid_field2": {
 					"field": "tersalur_tahap_2",
 					"type": "grid_field",
-					"color": "#9e1212"
+					"color": "#9e1212",
+					"inlineAdd": false,
+					"inlineEdit": false
 				},
 				"grid_field_label2": {
 					"type": "grid_field_label",
