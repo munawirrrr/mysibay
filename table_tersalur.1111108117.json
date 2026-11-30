@@ -1,37 +1,16 @@
 {
-	"sql": "SELECT\r\n\tid,\r\n\trekening,\r\n\tjumlah,\r\n\ttahun\r\nFROM\r\n\ttersalur",
+	"sql": "SELECT\r\n\trekening,\r\n\ttahap_1,\r\n\ttahap_2,\r\n\ttahun\r\nFROM\r\n\ttersalur",
 	"connId": "keme8950sibayat1566720940",
 	"originalTable": "tersalur",
 	"name": "tersalur",
 	"shortTableName": "tersalur",
 	"dbType": 0,
-	"keyFields": [
-		"id"
-	],
 	"detailsBadgeColor": "e8926f",
 	"fields": [
 		{
-			"name": "id",
-			"sqlExpression": "id",
-			"index": 1,
-			"strField": "id",
-			"type": 3,
-			"autoinc": true,
-			"viewFormats": [
-				{}
-			],
-			"editFormats": [
-				{}
-			],
-			"label": {
-				"Indonesian": "Id"
-			},
-			"tableName": "tersalur"
-		},
-		{
 			"name": "rekening",
 			"sqlExpression": "rekening",
-			"index": 2,
+			"index": 1,
 			"strField": "rekening",
 			"type": 200,
 			"viewFormats": [
@@ -42,23 +21,6 @@
 			],
 			"label": {
 				"Indonesian": "Rekening"
-			},
-			"tableName": "tersalur"
-		},
-		{
-			"name": "jumlah",
-			"sqlExpression": "jumlah",
-			"index": 3,
-			"strField": "jumlah",
-			"type": 200,
-			"viewFormats": [
-				{}
-			],
-			"editFormats": [
-				{}
-			],
-			"label": {
-				"Indonesian": "Jumlah"
 			},
 			"tableName": "tersalur"
 		},
@@ -102,6 +64,48 @@
 				"Indonesian": "Tahun"
 			},
 			"tableName": "tersalur"
+		},
+		{
+			"name": "tahap_1",
+			"sqlExpression": "tahap_1",
+			"index": 2,
+			"strField": "tahap_1",
+			"type": 200,
+			"viewFormats": [
+				{
+					"format": "Number",
+					"numberFractionalDigits": 0
+				}
+			],
+			"editFormats": [
+				{}
+			],
+			"label": {
+				"Indonesian": "Tahap 1"
+			},
+			"tableName": "tersalur"
+		},
+		{
+			"name": "tahap_2",
+			"sqlExpression": "tahap_2",
+			"index": 3,
+			"strField": "tahap_2",
+			"type": 200,
+			"viewFormats": [
+				{
+					"format": "Number",
+					"numberFractionalDigits": 0
+				}
+			],
+			"editFormats": [
+				{
+					"textHTML5Input": "Number"
+				}
+			],
+			"label": {
+				"Indonesian": "Tahap 2"
+			},
+			"tableName": "tersalur"
 		}
 	],
 	"eventHandlers": [
@@ -121,17 +125,6 @@
 		"foreignKeys": [],
 		"fields": [
 			{
-				"name": "id",
-				"type": 3,
-				"size": 11,
-				"scale": 0,
-				"typeName": "int(11)",
-				"nullable": false,
-				"autoinc": true,
-				"defaultValueSQL": null,
-				"defaultValue": ""
-			},
-			{
 				"name": "rekening",
 				"type": 200,
 				"size": 30,
@@ -143,7 +136,18 @@
 				"defaultValue": ""
 			},
 			{
-				"name": "jumlah",
+				"name": "tahap_1",
+				"type": 200,
+				"size": 10,
+				"scale": 0,
+				"typeName": "varchar(10)",
+				"nullable": true,
+				"autoinc": false,
+				"defaultValueSQL": null,
+				"defaultValue": ""
+			},
+			{
+				"name": "tahap_2",
 				"type": 200,
 				"size": 10,
 				"scale": 0,
@@ -165,9 +169,7 @@
 				"defaultValue": ""
 			}
 		],
-		"primaryKeys": [
-			"id"
-		],
+		"primaryKeys": [],
 		"uniqueFields": [],
 		"name": "tersalur"
 	},
@@ -268,7 +270,6 @@
 							"model": "c3",
 							"items": [
 								"integrated_edit_field",
-								"integrated_edit_field1",
 								"integrated_edit_field2"
 							]
 						}
@@ -300,11 +301,6 @@
 				},
 				"integrated_edit_field": {
 					"field": "rekening",
-					"type": "integrated_edit_field",
-					"orientation": 0
-				},
-				"integrated_edit_field1": {
-					"field": "jumlah",
 					"type": "integrated_edit_field",
 					"orientation": 0
 				},
@@ -392,10 +388,10 @@
 						"c1": {
 							"model": "c1",
 							"items": [
-								"export_field",
 								"export_field1",
-								"export_field2",
-								"export_field3"
+								"export_field3",
+								"export_field",
+								"export_field2"
 							]
 						}
 					},
@@ -444,20 +440,20 @@
 				"export_cancel": {
 					"type": "export_cancel"
 				},
-				"export_field": {
-					"field": "id",
-					"type": "export_field"
-				},
 				"export_field1": {
 					"field": "rekening",
 					"type": "export_field"
 				},
-				"export_field2": {
-					"field": "jumlah",
-					"type": "export_field"
-				},
 				"export_field3": {
 					"field": "tahun",
+					"type": "export_field"
+				},
+				"export_field": {
+					"field": "tahap_1",
+					"type": "export_field"
+				},
+				"export_field2": {
+					"field": "tahap_2",
 					"type": "export_field"
 				}
 			},
@@ -544,7 +540,9 @@
 							"model": "c1",
 							"items": [
 								"import_field1",
-								"import_field2"
+								"import_field",
+								"import_field2",
+								"import_field3"
 							]
 						}
 					},
@@ -560,8 +558,16 @@
 					"field": "rekening",
 					"type": "import_field"
 				},
+				"import_field": {
+					"field": "tahap_1",
+					"type": "import_field"
+				},
 				"import_field2": {
-					"field": "jumlah",
+					"field": "tahap_2",
+					"type": "import_field"
+				},
+				"import_field3": {
+					"field": "tahun",
 					"type": "import_field"
 				}
 			},
@@ -680,8 +686,9 @@
 							"model": "c3",
 							"items": [
 								"integrated_edit_field",
+								"integrated_edit_field2",
 								"integrated_edit_field1",
-								"integrated_edit_field2"
+								"integrated_edit_field3"
 							]
 						}
 					},
@@ -722,14 +729,20 @@
 					"orientation": 0,
 					"updateOnEdit": false
 				},
-				"integrated_edit_field1": {
-					"field": "jumlah",
+				"integrated_edit_field2": {
+					"field": "tahun",
 					"type": "integrated_edit_field",
 					"orientation": 0,
 					"updateOnEdit": false
 				},
-				"integrated_edit_field2": {
-					"field": "tahun",
+				"integrated_edit_field1": {
+					"field": "tahap_1",
+					"type": "integrated_edit_field",
+					"orientation": 0,
+					"updateOnEdit": false
+				},
+				"integrated_edit_field3": {
+					"field": "tahap_2",
 					"type": "integrated_edit_field",
 					"orientation": 0,
 					"updateOnEdit": false
@@ -847,9 +860,7 @@
 						"c3": {
 							"model": "c3",
 							"items": [
-								"integrated_edit_field",
 								"integrated_edit_field1",
-								"integrated_edit_field2",
 								"integrated_edit_field3"
 							]
 						}
@@ -870,18 +881,8 @@
 				"view_close": {
 					"type": "view_close"
 				},
-				"integrated_edit_field": {
-					"field": "id",
-					"type": "integrated_edit_field",
-					"orientation": 0
-				},
 				"integrated_edit_field1": {
 					"field": "rekening",
-					"type": "integrated_edit_field",
-					"orientation": 0
-				},
-				"integrated_edit_field2": {
-					"field": "jumlah",
 					"type": "integrated_edit_field",
 					"orientation": 0
 				},
@@ -1065,8 +1066,9 @@
 							"model": "c1",
 							"items": [
 								"simple_grid_field1",
-								"simple_grid_field2",
-								"simple_grid_field3"
+								"simple_grid_field3",
+								"simple_grid_field",
+								"simple_grid_field2"
 							]
 						}
 					},
@@ -1118,12 +1120,6 @@
 					"inlineAdd": false,
 					"inlineEdit": false
 				},
-				"simple_grid_field2": {
-					"field": "jumlah",
-					"type": "simple_grid_field",
-					"inlineAdd": false,
-					"inlineEdit": false
-				},
 				"simple_grid_field3": {
 					"field": "tahun",
 					"type": "simple_grid_field",
@@ -1139,20 +1135,8 @@
 				"grid_edit": {
 					"type": "grid_edit"
 				},
-				"search_panel_field": {
-					"field": "id",
-					"type": "search_panel_field",
-					"alwaysOnPanel": false,
-					"required": false
-				},
 				"search_panel_field3": {
 					"field": "tahun",
-					"type": "search_panel_field",
-					"alwaysOnPanel": false,
-					"required": false
-				},
-				"search_panel_field2": {
-					"field": "jumlah",
 					"type": "search_panel_field",
 					"alwaysOnPanel": false,
 					"required": false
@@ -1217,9 +1201,9 @@
 				"search_panel": {
 					"type": "search_panel",
 					"items": [
-						"search_panel_field",
 						"search_panel_field3",
 						"search_panel_field2",
+						"search_panel_field",
 						"search_panel_field1"
 					],
 					"_flexiblePanel": true
@@ -1256,6 +1240,26 @@
 				},
 				"collapse_button": {
 					"type": "collapse_button"
+				},
+				"simple_grid_field": {
+					"field": "tahap_1",
+					"type": "simple_grid_field",
+					"inlineAdd": false,
+					"inlineEdit": false
+				},
+				"simple_grid_field2": {
+					"field": "tahap_2",
+					"type": "simple_grid_field",
+					"inlineAdd": false,
+					"inlineEdit": false
+				},
+				"search_panel_field": {
+					"field": "tahap_1",
+					"type": "search_panel_field"
+				},
+				"search_panel_field2": {
+					"field": "tahap_2",
+					"type": "search_panel_field"
 				}
 			},
 			"dbProps": {},
@@ -1360,10 +1364,10 @@
 						"c1": {
 							"model": "c1",
 							"items": [
-								"simple_grid_field",
 								"simple_grid_field1",
-								"simple_grid_field2",
-								"simple_grid_field3"
+								"simple_grid_field3",
+								"simple_grid_field",
+								"simple_grid_field2"
 							]
 						}
 					},
@@ -1381,20 +1385,20 @@
 				"print_pages": {
 					"type": "print_pages"
 				},
-				"simple_grid_field": {
-					"field": "id",
-					"type": "simple_grid_field"
-				},
 				"simple_grid_field1": {
 					"field": "rekening",
 					"type": "simple_grid_field"
 				},
-				"simple_grid_field2": {
-					"field": "jumlah",
-					"type": "simple_grid_field"
-				},
 				"simple_grid_field3": {
 					"field": "tahun",
+					"type": "simple_grid_field"
+				},
+				"simple_grid_field": {
+					"field": "tahap_1",
+					"type": "simple_grid_field"
+				},
+				"simple_grid_field2": {
+					"field": "tahap_2",
 					"type": "simple_grid_field"
 				}
 			},
@@ -1504,7 +1508,9 @@
 							"model": "c3",
 							"items": [
 								"integrated_search_field3",
-								"search_search"
+								"search_search",
+								"integrated_search_field",
+								"integrated_search_field1"
 							],
 							"align": "center",
 							"bold": true,
@@ -1543,6 +1549,16 @@
 					},
 					"editedByRte": false,
 					"bold": true
+				},
+				"integrated_search_field": {
+					"field": "tahap_1",
+					"type": "integrated_search_field",
+					"orientation": 0
+				},
+				"integrated_search_field1": {
+					"field": "tahap_2",
+					"type": "integrated_search_field",
+					"orientation": 0
 				}
 			},
 			"dbProps": {},
