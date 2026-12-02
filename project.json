@@ -410,9 +410,7 @@
 				"enabled": false
 			},
 			"threads": 4,
-			"serverDbConnections": {
-				"keme8950sibayat1566720940": "arent-host"
-			}
+			"serverDbConnections": {}
 		}
 	],
 	"lastFtpLocation": "ftploc1",
