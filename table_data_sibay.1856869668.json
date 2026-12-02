@@ -1168,7 +1168,7 @@
 			"sqlExpression": "data_sibay.tahun",
 			"index": 16,
 			"strField": "tahun",
-			"type": 200,
+			"type": 2,
 			"viewFormats": [
 				{
 					"numberFractionalDigits": 0
@@ -1724,16 +1724,6 @@
 			},
 			"where": "data_sibay.catatan =\"penambahan\"",
 			"id": "00000210111",
-			"showCount": true,
-			"hideEmpty": true
-		},
-		{
-			"title": {
-				"text": "belum tersalur",
-				"type": 0
-			},
-			"where": "tersalur.tahap_1 is null or tersalur.tahap_2 is null ",
-			"id": "66655454",
 			"showCount": true,
 			"hideEmpty": true
 		}
@@ -3776,6 +3766,7 @@
 						"print_details",
 						"print_records",
 						"print_button",
+						"print_button2",
 						"print_button1"
 					]
 				},
@@ -3793,7 +3784,9 @@
 				},
 				"print_button": {
 					"type": "print_button",
-					"icon": {}
+					"icon": {
+						"style": 0
+					}
 				},
 				"snippet": {
 					"eventId": "data_sibay_snippet",
@@ -4235,7 +4228,8 @@
 				},
 				"grid_field_label1": {
 					"type": "grid_field_label",
-					"field": "tersalur_tahap_1"
+					"field": "tersalur_tahap_1",
+					"showFilter": true
 				},
 				"grid_field2": {
 					"field": "tersalur_tahap_2",
@@ -4246,7 +4240,8 @@
 				},
 				"grid_field_label2": {
 					"type": "grid_field_label",
-					"field": "tersalur_tahap_2"
+					"field": "tersalur_tahap_2",
+					"showFilter": true
 				},
 				"search_panel_field11": {
 					"field": "tersalur_tahap_1",
@@ -4255,6 +4250,18 @@
 				"search_panel_field12": {
 					"field": "tersalur_tahap_2",
 					"type": "search_panel_field"
+				},
+				"print_button2": {
+					"type": "print_button",
+					"icon": {
+						"style": 0
+					},
+					"page": "laporan",
+					"buttonStyle": "success",
+					"label": {
+						"type": 0,
+						"text": "laporan"
+					}
 				}
 			},
 			"dbProps": {},
@@ -4720,7 +4727,7 @@
 			"type": "print",
 			"layoutId": "basic",
 			"disabled": 0,
-			"default": 1,
+			"default": 2,
 			"forms": {
 				"above-grid": {
 					"modelId": "print-above-grid",
@@ -7689,6 +7696,248 @@
 			"dbProps": {},
 			"version": 13,
 			"pageWidth": "full",
+			"imageItem": {
+				"type": "page_image"
+			},
+			"imageBgColor": "#f2f2f2",
+			"controlsBgColor": "white",
+			"imagePosition": "right",
+			"listTotals": 1,
+			"title": {}
+		},
+		{
+			"id": "laporan",
+			"type": "print",
+			"layoutId": "basic",
+			"disabled": false,
+			"default": 0,
+			"forms": {
+				"above-grid": {
+					"modelId": "print-above-grid",
+					"grid": [
+						{
+							"cells": [
+								{
+									"cell": "c1"
+								}
+							],
+							"section": ""
+						}
+					],
+					"cells": {
+						"c1": {
+							"model": "c1",
+							"items": [
+								"print_pages"
+							]
+						}
+					},
+					"deferredItems": [],
+					"recsPerRow": 1
+				},
+				"below-grid": {
+					"modelId": "print-below-grid",
+					"grid": [
+						{
+							"cells": [
+								{
+									"cell": "c1"
+								}
+							],
+							"section": ""
+						}
+					],
+					"cells": {
+						"c1": {
+							"model": "c1",
+							"items": []
+						}
+					},
+					"deferredItems": [],
+					"recsPerRow": 1
+				},
+				"top": {
+					"modelId": "print-header",
+					"grid": [
+						{
+							"cells": [
+								{
+									"cell": "c1"
+								}
+							],
+							"section": ""
+						},
+						{
+							"cells": [
+								{
+									"cell": "c2"
+								}
+							],
+							"section": ""
+						},
+						{
+							"cells": [
+								{
+									"cell": "c4"
+								}
+							],
+							"section": ""
+						}
+					],
+					"cells": {
+						"c2": {
+							"model": "c2",
+							"items": [
+								"print_header",
+								"print_subheader"
+							]
+						},
+						"c4": {
+							"model": "c4",
+							"items": [
+								"master_info"
+							]
+						},
+						"c1": {
+							"model": "c1",
+							"items": [
+								"print_pdf"
+							]
+						}
+					},
+					"deferredItems": [],
+					"recsPerRow": 1
+				},
+				"grid": {
+					"modelId": "simple-grid",
+					"grid": [
+						{
+							"cells": [
+								{
+									"cell": "c1"
+								}
+							],
+							"section": ""
+						},
+						{
+							"cells": [
+								{
+									"cell": "c2"
+								}
+							],
+							"section": ""
+						}
+					],
+					"cells": {
+						"c1": {
+							"model": "c1",
+							"items": [
+								"simple_grid_field",
+								"simple_grid_field2",
+								"simple_grid_field3",
+								"simple_grid_field4",
+								"simple_grid_field7",
+								"simple_grid_field1",
+								"simple_grid_field9",
+								"simple_grid_field10",
+								"simple_grid_field25",
+								"simple_grid_field26",
+								"simple_grid_field15"
+							]
+						},
+						"c2": {
+							"model": "c2",
+							"items": []
+						}
+					},
+					"deferredItems": [],
+					"recsPerRow": 1
+				}
+			},
+			"items": {
+				"print_header": {
+					"type": "print_header"
+				},
+				"print_subheader": {
+					"type": "print_subheader"
+				},
+				"print_pages": {
+					"type": "print_pages"
+				},
+				"simple_grid_field": {
+					"field": "nisn",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field1": {
+					"field": "npsn",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field2": {
+					"field": "nama siswa",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field3": {
+					"field": "nomor rekening",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field4": {
+					"field": "nama di rekening",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field7": {
+					"field": "nama Madrasah",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field9": {
+					"field": "Nomor Telpon",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field10": {
+					"field": "kelas",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field15": {
+					"field": "tahun",
+					"type": "simple_grid_field",
+					"totals": ""
+				},
+				"simple_grid_field25": {
+					"field": "tersalur_tahap_1",
+					"type": "simple_grid_field",
+					"totals": "TOTAL"
+				},
+				"simple_grid_field26": {
+					"field": "tersalur_tahap_2",
+					"type": "simple_grid_field",
+					"totals": "TOTAL"
+				},
+				"master_info": {
+					"type": "master_info",
+					"tables": {
+						"564743320": "true"
+					}
+				},
+				"print_pdf": {
+					"type": "print_pdf",
+					"targetPages": [],
+					"splitModes": [],
+					"scopes": [],
+					"orientation": "landscape",
+					"icon": {},
+					"pageSize": "A4",
+					"buttonStyle": "primary"
+				}
+			},
+			"dbProps": {},
+			"version": 13,
 			"imageItem": {
 				"type": "page_image"
 			},
