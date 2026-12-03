@@ -2476,8 +2476,7 @@
 					"icon": {
 						"glyph": "th-list",
 						"style": 0
-					},
-					"background": "transparent"
+					}
 				},
 				"grid_details_link": {
 					"type": "grid_details_link",
@@ -2489,7 +2488,8 @@
 						"glyph": "th",
 						"style": 0
 					},
-					"badgeColor": "transparent"
+					"badgeColor": "transparent",
+					"color": "#a41b1b"
 				},
 				"grid_field_label6": {
 					"type": "grid_field_label",

@@ -3568,7 +3568,7 @@
 								"details_preview"
 							],
 							"columnName": "field",
-							"field": "jumlah_masuk_direkenig"
+							"field": "tersalur_tahap_2"
 						},
 						"headcell_details": {
 							"model": "headcell_details",
@@ -3659,38 +3659,44 @@
 							"items": [
 								"grid_field_label1"
 							],
-							"field": "tersalur_tahap_1"
+							"field": "tersalur_tahap_1",
+							"columnName": "field"
 						},
 						"cell_field4": {
 							"model": "cell_field",
 							"items": [
 								"grid_field1"
 							],
-							"field": "tersalur_tahap_1"
+							"field": "tersalur_tahap_1",
+							"columnName": "field"
 						},
 						"footcell_field4": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "tersalur_tahap_1"
+							"field": "tersalur_tahap_1",
+							"columnName": "field"
 						},
 						"headcell_field6": {
 							"model": "headcell_field",
 							"items": [
 								"grid_field_label2"
 							],
-							"field": "tersalur_tahap_2"
+							"field": "tersalur_tahap_2",
+							"columnName": "field"
 						},
 						"cell_field6": {
 							"model": "cell_field",
 							"items": [
 								"grid_field2"
 							],
-							"field": "tersalur_tahap_2"
+							"field": "tersalur_tahap_2",
+							"columnName": "field"
 						},
 						"footcell_field5": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "tersalur_tahap_2"
+							"field": "tersalur_tahap_2",
+							"columnName": "field"
 						}
 					},
 					"deferredItems": [],
@@ -7558,38 +7564,44 @@
 							"items": [
 								"grid_field_label"
 							],
-							"field": "tersalur_tahap_1"
+							"field": "tersalur_tahap_1",
+							"columnName": "field"
 						},
 						"cell_field2": {
 							"model": "cell_field",
 							"items": [
 								"grid_field1"
 							],
-							"field": "tersalur_tahap_1"
+							"field": "tersalur_tahap_1",
+							"columnName": "field"
 						},
 						"footcell_field2": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "tersalur_tahap_1"
+							"field": "tersalur_tahap_1",
+							"columnName": "field"
 						},
 						"headcell_field9": {
 							"model": "headcell_field",
 							"items": [
 								"grid_field_label1"
 							],
-							"field": "tersalur_tahap_2"
+							"field": "tersalur_tahap_2",
+							"columnName": "field"
 						},
 						"cell_field3": {
 							"model": "cell_field",
 							"items": [
 								"grid_field2"
 							],
-							"field": "tersalur_tahap_2"
+							"field": "tersalur_tahap_2",
+							"columnName": "field"
 						},
 						"footcell_field3": {
 							"model": "footcell_field",
 							"items": [],
-							"field": "tersalur_tahap_2"
+							"field": "tersalur_tahap_2",
+							"columnName": "field"
 						}
 					},
 					"deferredItems": [],
